@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+asyncpg
+yoyo-migrations
+apscheduler
+httpx
+jinja2
+python-multipart
+pydantic-settings
+psycopg2-binary==2.9.11

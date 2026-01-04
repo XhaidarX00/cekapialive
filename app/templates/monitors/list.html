@@ -1,0 +1,72 @@
+{% if is_partial %}
+{% include "monitors/_rows.html" %}
+{% else %}
+{% extends "base.html" %}
+{% block content %}
+<div class="px-4 py-6 sm:px-0">
+
+    <!-- Add Monitor Form -->
+    <div class="bg-white shadow sm:rounded-lg mb-6 p-6">
+        <h3 class="text-lg leading-6 font-medium text-gray-900 mb-4">Add New Monitor</h3>
+        <form hx-post="/monitors" hx-target="#monitors-list" hx-swap="innerHTML"
+            class="space-y-4 sm:flex sm:space-y-0 sm:space-x-4 sm:items-end">
+            <div class="w-full sm:w-1/3">
+                <label for="name" class="block text-sm font-medium text-gray-700">Name</label>
+                <input type="text" name="name" id="name" required
+                    class="mt-1 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md py-2 px-3 border focus:ring-indigo-500 focus:border-indigo-500">
+            </div>
+            <div class="w-full sm:w-1/3">
+                <label for="url" class="block text-sm font-medium text-gray-700">URL</label>
+                <input type="url" name="url" id="url" required placeholder="https://example.com"
+                    class="mt-1 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md py-2 px-3 border focus:ring-indigo-500 focus:border-indigo-500">
+            </div>
+            <div class="w-full sm:w-1/6">
+                <label for="interval" class="block text-sm font-medium text-gray-700">Interval (s)</label>
+                <input type="number" name="interval" id="interval" value="60" min="5" required
+                    class="mt-1 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md py-2 px-3 border focus:ring-indigo-500 focus:border-indigo-500">
+            </div>
+            <button type="submit"
+                class="w-full sm:w-auto inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                Add
+            </button>
+        </form>
+    </div>
+
+    <!-- Monitor List Container -->
+    <div class="flex flex-col">
+        <div class="-my-2 overflow-x-auto sm:-mx-6 lg:-mx-8">
+            <div class="py-2 align-middle inline-block min-w-full sm:px-6 lg:px-8">
+                <div class="shadow overflow-hidden border-b border-gray-200 sm:rounded-lg">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th scope="col"
+                                    class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                    Name/URL</th>
+                                <th scope="col"
+                                    class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                    Status</th>
+                                <th scope="col"
+                                    class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                    Last Checked</th>
+                                <th scope="col"
+                                    class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                    Interval</th>
+                                <th scope="col"
+                                    class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                    Actions</th>
+                            </tr>
+                        </thead>
+                        <!-- HTMX Polling Target -->
+                        <tbody id="monitors-list" class="bg-white divide-y divide-gray-200" hx-get="/monitors/list"
+                            hx-trigger="every 5s" hx-swap="innerHTML">
+                            {% include "monitors/_rows.html" %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% endif %}
