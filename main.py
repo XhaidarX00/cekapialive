@@ -22,8 +22,6 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(lifespan=lifespan, title="Uptime Monitor")
 
-app.mount("/static", StaticFiles(directory="app/static"), name="static")
-
 app.include_router(monitor_router)
 
 
